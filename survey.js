@@ -8,17 +8,17 @@ const labels = {
       "感谢各位专家在第一轮提供评分、文字意见和新增建议。研究组认真阅读了每位专家提交的意见，并结合第一轮评分，逐条对照 ARRIVE 2.0 清单及其《解释与阐释》、第一轮 ARRIVE-CHM 中药扩展条目，修订候选条文。",
       "第一轮 32 项中，25 项达到暂定纳入阈值，7 项未达共识。第一轮条目经修订形成 26 项候选条目，另有 1 项来自专家的新增建议。对应题页提供第一轮原条目的评分、意见摘要及研究组的处理说明。",
       "第二轮结束后，将按照研究方案预先规定的标准，根据各条目的有效重要性评分分布，判定其达成纳入共识、达成排除共识或未达共识。请根据本轮（第二轮）条文，独立评价这 27 项候选条目纳入扩展清单的重要性。",
-      "点击带 R 编号的卡片进入单题页。系统会自动保存进度，可在同一浏览器中分次完成。",
+      "点击带 R 编号的卡片进入单题页。每项可选 1–9 分或「无法判断」。「无法判断」计为已作答，不计入有效评分。系统会自动保存进度，可在同一浏览器中分次完成。",
     ],
     anotherResponse:"另填一份答卷", opening:"正在打开问卷…",
     openAgain:"请重新打开问卷链接后继续填写。",
     pfSummary:"专家信息", pfDone:"已填写", pfTodo:"待填写",
     pfNote:"姓名和邮箱仅用于研究团队识别您的答卷、后续与您联系。",
     pfName:"专家姓名", pfEmail:"联系邮箱", pfTitle:"职称", pfYears:"工作年限（年）", pfOrg:"机构／地区",
-    pfGroup:"主要专家组（选一）", pfSecondary:"次要专长（可多选）", pfFam:"对本主题的熟悉程度（选一）",
+    pfGroup:"主要专家组（选一）", pfSecondary:"次要专长（可选多个其他领域）", pfFam:"对本主题的熟悉程度（选一）",
     pfBasis:"判断依据对您的影响程度（各选一项；仅用于专家权威系数的描述性分析，不参与条目加权）",
     profileMissing:"请填写专家姓名和有效邮箱。", profileYears:"请将工作年限填写为 0–80 的整数。",
-    library:"条目总览", where:"第 {i} / {n} 题", answered:"已作答", notRated:"待评分", hasNote:"有意见", itemList:"条目列表",
+    library:"条目总览", where:"第 {i} / {n} 题", answered:"已作答", notRated:"待作答", hasNote:"有意见", itemList:"条目列表",
     essential:"Essential 10　核心十项", recommended:"Recommended Set　推荐条目", outside:"标题候选",
     table1:"表 1　ARRIVE 2.0 分项与中药扩展", tableIntro:"ARRIVE 2.0 原条目供对照。点击带 R 编号的中药扩展卡片进入评分。",
     all:"查看全部分项", extended:"仅看有扩展的分项", english:"显示 ARRIVE 英文原文", noExt:"本轮无独立评分项",
@@ -29,7 +29,7 @@ const labels = {
     servicePending:"第二轮收件尚未开放。", testCollection:"第二轮收件测试", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
     unable:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
     submitHead:"检查与提交", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
-    submitHelp:"请为 27 项逐一评分。如有漏评，点击「提交答卷」会跳到第一道未评分的题目。",
+    submitHelp:"请逐一回答 27 项。如有遗漏，点击「提交答卷」会跳到第一道未作答的题目。",
     submitInvite:"请重新打开问卷链接后填写并提交答卷。", submittedFinal:"答卷已提交",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
@@ -45,7 +45,7 @@ const labels = {
     deadline:"截止时间", contact:"联系人", invite:"需要有效的第二轮邀请链接。", unavailable:"暂时无法访问第二轮服务，请重新打开邀请链接。",
     ready:"可保存草稿后继续填写。", pending:"尚有更改待保存。", saving:"正在保存…", saved:"草稿已保存",
     fail:"操作尚未确认，请重试。", conflict:"答卷已在另一页面更新。请重新打开邀请链接核对。", locked:"当前答卷已锁定。",
-    access:"邀请链接无效或已过期。", receipt:"已提交，回执", incomplete:"请为全部 27 项评分。每项请选择 1–9 分。",
+    access:"邀请链接无效或已过期。", receipt:"已提交，回执", incomplete:"请完成全部 27 项。每项请选择 1–9 分或「无法判断」。",
     confirmation:"确认正式提交？", confirmationText:"提交完成后请保留页面显示的回执。", demoConfirmation:"确认模拟提交？",
     demoConfirmationText:"这是本地预览。确认后会显示模拟提交结果，答卷不会发出。", demoDone:"本地模拟提交已完成。", cancel:"返回检查", confirm:"确认提交",
   },
@@ -56,17 +56,17 @@ const labels = {
       "Thank you for your Round 1 ratings, written comments and suggestions for new items. The research team carefully read each expert’s feedback and considered it alongside the Round 1 ratings. We revised each candidate item after checking it against the ARRIVE 2.0 checklist, its Explanation and Elaboration document, and the Round 1 ARRIVE-CHM extension items.",
       "Of the 32 Round 1 items, 25 met the threshold for provisional inclusion and seven did not reach consensus. The revisions to the Round 1 items yielded 26 candidates. One additional candidate came from an expert’s suggestion. Where relevant, the item page shows the original Round 1 ratings, a summary of comments and the research team’s response.",
       "After Round 2, we will apply the prespecified consensus criteria in the study protocol to the distribution of valid importance ratings for each item. This will determine whether there is consensus to include it, consensus to exclude it, or no consensus. Please independently rate the importance of including each of the 27 candidate items based on its Round 2 wording.",
-      "Select a card labelled with an R number to open its rating page. Your progress is saved automatically. You can return to the survey in the same browser.",
+      "Select a card labelled with an R number to open its rating page. For each item, select a rating from 1 to 9 or “Unable to judge”. “Unable to judge” counts as a response and is excluded from the rating analysis. Your progress is saved automatically. You can return to the survey in the same browser.",
     ],
     anotherResponse:"Start another response", opening:"Opening the questionnaire…",
     openAgain:"Reopen the questionnaire link to continue.",
     pfSummary:"Expert information", pfDone:"Completed", pfTodo:"Incomplete",
     pfNote:"The research team uses your name and email address only to identify your response and contact you later.",
     pfName:"Name", pfEmail:"Email", pfTitle:"Professional title", pfYears:"Years of experience", pfOrg:"Institution / country or region",
-    pfGroup:"Primary area of expertise (select one)", pfSecondary:"Secondary areas of expertise (select all that apply)", pfFam:"Familiarity with this topic (select one)",
+    pfGroup:"Primary area of expertise (select one)", pfSecondary:"Secondary areas of expertise (select any other areas that apply)", pfFam:"Familiarity with this topic (select one)",
     pfBasis:"How much did each source influence your judgement? Select one option per row. These answers are used only to describe expert authority coefficients. Item ratings are analysed independently of these answers.",
     profileMissing:"Enter your name and a valid email address.", profileYears:"Enter years of experience as a whole number between 0 and 80.",
-    library:"Item overview", where:"Item {i} of {n}", answered:"Answered", notRated:"Not rated", hasNote:"Comment added", itemList:"Item list",
+    library:"Item overview", where:"Item {i} of {n}", answered:"Answered", notRated:"Unanswered", hasNote:"Comment added", itemList:"Item list",
     essential:"Essential 10", recommended:"Recommended Set", outside:"Proposed title items",
     table1:"Table 1. ARRIVE 2.0 and the Chinese herbal medicine extensions", tableIntro:"Use the ARRIVE 2.0 items for context. Select a card labelled with an R number to rate that item.",
     all:"Show all ARRIVE items", extended:"Show items with extensions", english:"Show ARRIVE English text", noExt:"No separate item to rate",
@@ -77,7 +77,7 @@ const labels = {
     servicePending:"Round 2 submissions are not open yet.", testCollection:"Round 2 submission test", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
     unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Comments on this item (optional)", overall:"Additional comments (optional)",
     submitHead:"Review and submit", save:"Save draft", submit:"Submit response", revise:"Submit revised response", back:"Back to overview",
-    submitHelp:"Rate all 27 items before submitting. If you missed an item, the button takes you to the first unrated item.",
+    submitHelp:"Answer all 27 items before submitting. If you missed an item, the button takes you to the first unanswered item.",
     submitInvite:"Reopen the survey link to complete and submit your response.", submittedFinal:"Response submitted",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
     n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Rating distributions by expert group",
@@ -93,7 +93,7 @@ const labels = {
     deadline:"Deadline", contact:"Contact", invite:"A valid Round 2 invitation link is required.", unavailable:"Round 2 is temporarily unavailable. Reopen your invitation link to try again.",
     ready:"Your progress is saved automatically.", pending:"You have unsaved changes.", saving:"Saving…", saved:"Draft saved",
     fail:"The server could not confirm this action. Please try again.", conflict:"Your response was updated in another tab or window. Reopen your invitation link to review it.", locked:"This response is locked.",
-    access:"This invitation is invalid or expired.", receipt:"Submitted. Receipt", incomplete:"Please select a rating from 1 to 9 for all 27 items.",
+    access:"This invitation is invalid or expired.", receipt:"Submitted. Receipt", incomplete:"Please answer all 27 items by selecting a rating from 1 to 9 or “Unable to judge” for each item.",
     confirmation:"Submit your response?", confirmationText:"Please keep the receipt number shown after you submit.", demoConfirmation:"Confirm a test submission?",
     demoConfirmationText:"This preview shows a test confirmation. Your response will not be sent.", demoDone:"Test submission completed in this preview.", cancel:"Review answers", confirm:"Submit response",
   },
@@ -168,12 +168,12 @@ function fold(title, body, cls = "fold", open = false) {
 function answerFor(id) {
   return form.answers[id] ??= { score: null, comment: "" };
 }
-function hasRating(id) {
+function hasAnswer(id) {
   const score = form.answers[id]?.score;
-  return Number.isInteger(score) && score >= 1 && score <= 9;
+  return score === "UJ" || (Number.isInteger(score) && score >= 1 && score <= 9);
 }
 function countAnswered() {
-  return content.items.filter(item => hasRating(item.id)).length;
+  return content.items.filter(item => hasAnswer(item.id)).length;
 }
 function formattedDate(value) {
   return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en", {
@@ -314,14 +314,14 @@ function round1Overview() {
 }
 function itemCard(item, inDialog = false) {
   const state = form.answers[item.id];
-  const rated = hasRating(item.id);
-  const result = rated ? state.score : t().notRated;
+  const answered = hasAnswer(item.id);
+  const result = state?.score === "UJ" ? t().unable : answered ? state.score : t().notRated;
   const node = anchor("", "#" + item.id, "item");
   node.id = inDialog ? "list-" + item.id : "row-" + item.id;
   const copy = el("span");
   copy.append(el("span", item.title[lang], "item-title"), el("span", item.text[lang].replaceAll("\n"," "), "item-req"));
   const details = el("span", undefined, "item-state");
-  details.append(el("span", result, "badge " + (rated ? "sc" : "none")));
+  details.append(el("span", result, "badge " + (answered ? "sc" : "none")));
   if (state?.comment) details.append(el("span", t().hasNote, "tag-note"));
   node.append(el("span", item.id, "item-id"), copy, details);
   if (current === item.id) node.setAttribute("aria-current", "true");
@@ -483,7 +483,10 @@ function ratePanel(item) {
     option.append(el("br"),document.createTextNode(name));
     hints.append(option);
   });
-  field.append(el("legend",t().ratingLabel),scores,hints);
+  const unable = button(t().unable,()=>choose("UJ"),"btn unable-choice");
+  unable.dataset.score = "UJ";
+  unable.setAttribute("aria-pressed",String(selected === "UJ"));
+  field.append(el("legend",t().ratingLabel),scores,hints,unable);
   const note = el("div");
   const label = el("label",t().comment,"t");
   const area = el("textarea");
@@ -618,7 +621,12 @@ function profilePanel() {
     ["secondary",t().pfSecondary,schema.groups,profile.secondary ?? []],
     ["familiarity",t().pfFam,schema.familiarity,profile.familiarity ?? ""],
   ]) {
-    box.append(profileChoices(key,label,choices,value,selected => { profile[key] = selected; }));
+    box.append(profileChoices(key,label,choices,value,selected => {
+      profile[key] = selected;
+      if (key === "group" && profile.secondary) {
+        profile.secondary = profile.secondary.filter(area => area !== selected);
+      }
+    }));
   }
   const basis = el("fieldset",undefined,"field");
   basis.append(el("legend",t().pfBasis));
@@ -643,7 +651,7 @@ function profilePanel() {
 }
 function checkAndSubmit() {
   if (busy || (!preview && (!session || session.closed))) return;
-  const firstMissing = content.items.find(item => !hasRating(item.id));
+  const firstMissing = content.items.find(item => !hasAnswer(item.id));
   if (firstMissing) {
     missingItem = firstMissing.id;
     message = "incomplete";
@@ -792,12 +800,16 @@ function switchLanguage(code) {
 }
 function updateStatus() {
   const canEdit = preview || (session && !session.closed && !submitting);
-  for (const field of document.querySelectorAll("[data-entry]")) field.disabled = !canEdit;
+  for (const field of document.querySelectorAll("[data-entry]")) {
+    const primaryArea = field.name === "expert-secondary" && field.value === form.profile?.group;
+    if (primaryArea) field.checked = false;
+    field.disabled = !canEdit || primaryArea;
+  }
   if ($("save")) $("save").disabled = busy || changed === saved;
   if ($("submit")) $("submit").disabled = busy || !canEdit;
   $("confirm").disabled = busy;
   const warning = document.querySelector("[data-incomplete]");
-  if (warning) warning.hidden = current !== missingItem || hasRating(current);
+  if (warning) warning.hidden = current !== missingItem || hasAnswer(current);
   const profileState = $("expert-state");
   if (profileState) {
     const profile = form.profile ?? {};

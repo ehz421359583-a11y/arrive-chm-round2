@@ -208,6 +208,8 @@ h1.item-h .id{font:700 14px var(--sans);letter-spacing:.06em;color:var(--accent)
 .scale button{min-height:50px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);cursor:pointer;font-weight:700;font-size:17px;padding:0;font-variant-numeric:tabular-nums}
 .scale button:hover{border-color:var(--accent);color:var(--accent)}
 .scale button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.unable-choice{margin-top:10px}
+.unable-choice[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
 .bands span{font-size:11.5px;line-height:1.35;text-align:center;color:var(--muted);border-top:2px solid var(--line-strong);padding-top:4px}
 .side textarea{width:100%;min-height:128px;resize:vertical;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;background:var(--bg);line-height:1.6;font-size:15px}
