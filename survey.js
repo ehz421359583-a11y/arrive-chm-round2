@@ -10,6 +10,10 @@ const labels = {
       "第二轮结束后，将按照研究方案预先规定的标准，根据各条目的有效重要性评分分布，判定其达成纳入共识、达成排除共识或未达共识。请根据本轮（第二轮）条文，独立评价这 27 项候选条目纳入扩展清单的重要性。",
       "点击带 R 编号的卡片进入单题页。通过邀请链接填写时，系统会自动保存进度，可分次完成。",
     ],
+    referralLink:"我是转介专家，另填一份问卷", referralHelp:"原受邀专家可直接填写。若您是由其他专家转介的新参与者，请另填一份问卷。",
+    referralNotice:"转介专家问卷。提交后由研究组审核。", referralStart:"开始填写转介问卷",
+    referralStarting:"正在建立您的独立问卷…", referralUnavailable:"暂时无法打开转介问卷，请使用转介入口重试。",
+    referralReceipt:"转介答卷已收到，待审核。回执",
     pfSummary:"专家信息", pfDone:"已填写", pfTodo:"待填写",
     pfNote:"姓名和邮箱仅用于研究团队识别您的答卷、后续与您联系。",
     pfName:"专家姓名", pfEmail:"联系邮箱", pfTitle:"职称", pfYears:"工作年限（年）", pfOrg:"机构／地区",
@@ -56,6 +60,10 @@ const labels = {
       "After Round 2, we will apply the prespecified consensus criteria in the study protocol to the distribution of valid importance ratings for each item. This will determine whether there is consensus to include it, consensus to exclude it, or no consensus. Please independently rate the importance of including each of the 27 candidate items based on its Round 2 wording.",
       "Select a card labelled with an R number to open its rating page. When you use your personal invitation link, your progress is saved automatically. You can return to the survey later.",
     ],
+    referralLink:"I was referred and need my own questionnaire", referralHelp:"If this invitation was sent to you, continue below. If another expert referred you, open a separate questionnaire for your response.",
+    referralNotice:"Referred expert questionnaire. The study team will review your response after submission.", referralStart:"Start the referred expert questionnaire",
+    referralStarting:"Opening your individual questionnaire…", referralUnavailable:"The referred expert questionnaire is temporarily unavailable. Reopen your referral link to try again.",
+    referralReceipt:"Referral response received and awaiting review. Receipt",
     pfSummary:"Expert information", pfDone:"Completed", pfTodo:"Incomplete",
     pfNote:"The research team uses your name and email address only to identify your response and contact you later.",
     pfName:"Name", pfEmail:"Email", pfTitle:"Professional title", pfYears:"Years of experience", pfOrg:"Institution / country or region",
@@ -107,6 +115,10 @@ const ranges = [
 ];
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const referralPage = params.get("referral") === "1";
+let referralAccess = "";
+let referralRequestId = "";
+let startingReferral = false;
 const apiBaseUrl = globalThis.ARRIVE_ROUND2_SITE.apiBaseUrl;
 const serviceAvailable = apiBaseUrl.startsWith("https://");
 const testCollection = globalThis.ARRIVE_ROUND2_SITE.testCollection === true;
@@ -128,7 +140,7 @@ let showEnglish = false;
 let extendedOnly = false;
 let current = "";
 let missingItem = "";
-const sessionKey = "arrive-r2-v13.invite";
+const sessionKey = referralPage ? "arrive-r2-v13.referral" : "arrive-r2-v13.invite";
 const t = () => labels[lang];
 
 function el(tag, value, cls) {
@@ -719,7 +731,30 @@ function overviewPage() {
   const invitationHint = testCollection && !formalCollection ? t().servicePending : t().invite;
   const banner = localFile ? "" : preview ? t().preview : !serviceAvailable ? t().servicePending :
     !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection && !token.startsWith("r2f_") ? t().testCollection : "";
-  if (banner) mast.append(el("p",banner,"notice"));
+  if (referralPage && (session?.referral || referralAccess)) {
+    mast.append(el("p",t().referralNotice,"notice"));
+    if (!session && referralAccess) {
+      const begin = button(startingReferral ? t().referralStarting : t().referralStart,beginReferral,"btn primary");
+      begin.id = "start-referral";
+      begin.disabled = startingReferral;
+      mast.append(begin);
+      if (message === "referralUnavailable") mast.append(el("p",t().referralUnavailable,"notice"));
+    }
+  } else if (banner) mast.append(el("p",banner,"notice"));
+  if (session?.referralAccess && !referralPage && !preview) {
+    const referral = new URL(location.href);
+    referral.search = "";
+    referral.searchParams.set("referral","1");
+    referral.searchParams.set("lang",lang);
+    referral.hash = new URLSearchParams({refer:session.referralAccess}).toString();
+    const open = anchor(t().referralLink,referral.href,"btn quiet");
+    open.id = "separate-referral";
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+    const help = el("div",undefined,"placement-note");
+    help.append(el("p",t().referralHelp),open);
+    mast.append(help);
+  }
   const guide = el("div",undefined,"fold-body");
   guide.append(...t().guideParagraphs.map(paragraph => el("p",paragraph)),legend());
   const instructions = fold(t().guide,guide,"fold panel",true);
@@ -801,7 +836,8 @@ function updateStatus() {
   if ((message === "saved" || !line) && session?.draftAt) line = t().saved + " · " + formattedDate(session.draftAt);
   if (!line && session) line = t().ready;
   if (session?.receipt) {
-    const receipt = t().receipt + " " + session.receipt + " · " + formattedDate(session.submittedAt);
+    const receipt = (session.referral ? t().referralReceipt : t().receipt)
+      + " " + session.receipt + " · " + formattedDate(session.submittedAt);
     line = line && !session.closed ? line + " · " + receipt : receipt;
   }
   $("session-status").textContent = line;
@@ -826,8 +862,8 @@ function onEdit() {
 }
 
 
-async function api(endpoint, body) {
-  const headers = { Authorization: "Bearer " + token };
+async function api(endpoint, body, credential = token) {
+  const headers = { Authorization: "Bearer " + credential };
   const request = { cache: "no-store", headers, signal: AbortSignal.timeout(10000) };
   if (body) {
     headers["Content-Type"] = "application/json";
@@ -838,6 +874,31 @@ async function api(endpoint, body) {
   const result = await response.json();
   if (!response.ok) throw new Error(result.error);
   return result;
+}
+
+async function beginReferral() {
+  if (!referralPage || !referralAccess || startingReferral) return;
+  referralRequestId ||= crypto.randomUUID();
+  startingReferral = true;
+  message = "";
+  render();
+  try {
+    const result = await api("referral/start",{lang,requestId:referralRequestId},referralAccess);
+    if (!/^r2r_[A-Za-z0-9_-]{43}$/.test(result.token ?? "")) throw new Error("access");
+    const state = await api("state",undefined,result.token);
+    if (!state.referral || state.version !== content.version) throw new Error("version");
+    token = result.token;
+    session = state;
+    form = session.data;
+    try { sessionStorage.setItem(sessionKey,token); } catch {}
+    history.replaceState(null,"",location.pathname+location.search);
+    referralAccess = "";
+  } catch {
+    message = "referralUnavailable";
+  } finally {
+    startingReferral = false;
+    render(true);
+  }
 }
 
 async function persist(final) {
@@ -901,7 +962,9 @@ window.addEventListener("beforeunload",event=>{
 });
 async function start() {
   if (!preview && serviceAvailable) {
-    const invite = new URLSearchParams(location.hash.slice(1)).get("invite");
+    const fragment = new URLSearchParams(location.hash.slice(1));
+    const invite = fragment.get("invite");
+    if (referralPage) referralAccess = fragment.get("refer") || "";
     try {
       if (invite) sessionStorage.setItem(sessionKey,invite);
       token = invite ?? sessionStorage.getItem(sessionKey) ?? "";
@@ -912,8 +975,12 @@ async function start() {
     if (token) {
       try {
         session = await api("state");
-        if (session.version !== content.version) throw new Error("version");
+        if (session.version !== content.version || Boolean(session.referral) !== referralPage) throw new Error("version");
         form = session.data;
+        if (session.referral && referralAccess) {
+          history.replaceState(null,"",location.pathname+location.search);
+          referralAccess = "";
+        }
       } catch (error) {
         session = null;
         message = error.message === "access" ? "access" : "unavailable";
