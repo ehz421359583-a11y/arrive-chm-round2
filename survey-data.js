@@ -47,11 +47,11 @@ globalThis.SURVEY = {
       ],
       "title": {
         "zh": "受试物批次的混杂控制",
-        "en": "Control of confounding by test-material batch"
+        "en": "Control of batch-related confounding"
       },
       "text": {
         "zh": "报告研究中实际使用的中药受试物批次数，若同一种受试物使用多个批次，应说明为控制批次效应与处理分配之间的混杂所采取的措施。",
-        "en": "Report the number of batches of Chinese herbal medicine test material actually used in the study. If multiple batches of the same test material were used, describe measures taken to control confounding between batch effects and treatment allocation."
+        "en": "Report the number of batches of Chinese herbal medicine test material used. If more than one batch of the same test material was used, describe the measures taken to control confounding between batch effects and treatment allocation."
       },
       "trace": "Q02；原修订号 R02",
       "change": {
@@ -72,7 +72,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若研究将体征、行为表现或量表评分等作为评价干预后中医证候变化的结局指标，应报告具体评估方法，包括评分或判定标准及其来源（如适用），并说明该评估方法用于评价相应证候变化的科学依据及其在相应动物模型中的已有验证情况（如适用）。",
-        "en": "If signs, behaviours or scale scores are used as outcomes to assess changes in traditional Chinese medicine (TCM) patterns after intervention, report the assessment methods, including the scoring or decision criteria and their sources, as applicable. Explain the scientific basis for using the assessment to evaluate changes in the relevant pattern, and report any existing validation in the relevant animal model, as applicable."
+        "en": "If signs, behaviours or scale scores serve as outcomes for changes in a traditional Chinese medicine (TCM) pattern after intervention, describe how those outcomes were assessed. Where applicable, report the scoring or decision criteria and their sources. Explain the scientific basis for using the assessment to measure changes in the relevant pattern. Where applicable, report any existing validation in the relevant animal model."
       },
       "trace": "Q03；原修订号 R03",
       "change": {
@@ -93,7 +93,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告中药干预的具体名称及剂型（如适用）。干预为单味药、复方及其提取物或制剂（包括中成药）时，应逐味报告：\n- 植物、真菌或动物来源的药味，报告药材名称、基原拉丁学名（含命名人）、药用部位及产地（药材原料的生长、养殖或采集地）。\n- 矿物药及其他不适用生物分类学命名的药味，报告所依据标准中的规范名称。\n复方另报各药味的处方量。上述详细信息可通过补充材料提供，或引用与实际受试物相符的公开资料。相关信息无法获取或公开时，应说明具体缺失内容及原因。",
-        "en": "Report the specific name of the Chinese herbal medicine intervention and its dosage form, as applicable. For single medicinals, formulas, and their extracts or preparations (including Chinese patent medicines), report the following for each ingredient:\n- For plant-, fungus- or animal-derived ingredients, report the medicinal material name, Latin scientific name of the source organism (including the naming authority), medicinal part and place of origin (where the raw material was grown, raised or collected).\n- For mineral ingredients and others to which biological taxonomic nomenclature does not apply, report the standardised name in the applicable standard.\nFor formulas, also report the prescribed amount of each ingredient. These details may be supplied in supplementary material or by citing publicly available information that corresponds to the test material actually used. If relevant details cannot be obtained or disclosed, report what is missing and why."
+        "en": "Report the specific name of the Chinese herbal medicine intervention and its dosage form, where applicable. For single medicinal materials, formulas, and their extracts or preparations (including Chinese patent medicines), provide ingredient-level information.\n- For ingredients derived from plants, fungi or animals, report the medicinal material name and the Latin scientific name of the source organism, including the taxonomic author citation. Also report the medicinal part and where the raw material was grown, raised or collected.\n- For minerals and other ingredients to which biological taxonomy does not apply, give the standardised name specified in the applicable standard.\nFor a formula, also give the prescribed amount of each ingredient. You may report these details in supplementary material or cite public information that matches the test material used. If any information cannot be obtained or disclosed, identify what is missing and explain why."
       },
       "trace": "Q04；原修订号 R04",
       "change": {
@@ -114,7 +114,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告中药受试物的制备类型（如水煎液、总提取物、分离组分、单体化合物等），并在适用时报告所用原料的形态（如鲜/干药材、饮片等）及加工类型。",
-        "en": "Report the type of Chinese herbal medicine test-material preparation (e.g. aqueous decoction, total extract, isolated fraction or single compound), and, as applicable, the form of the raw material (e.g. fresh or dried medicinal material, or decoction pieces) and the type of processing."
+        "en": "State the preparation type of the Chinese herbal medicine test material (e.g. aqueous decoction, total extract, isolated fraction or single compound). Where applicable, also report the form of the raw material (e.g. fresh or dried medicinal material, or decoction pieces) and the type of processing."
       },
       "trace": "Q05；原修订号 R05",
       "change": {
@@ -135,7 +135,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告研究所用中药原料或产品的获取来源，以及各相关阶段的批次标识。自行采集原料时，另报采集日期或时期。未设置或无法获取批次标识时，应明确说明。",
-        "en": "Report how the Chinese herbal medicine raw materials or products used in the study were obtained, and the batch identifiers at all relevant stages. For self-collected raw materials, also report the collection date or period. State explicitly if batch identifiers were never assigned or could not be obtained."
+        "en": "Report the source of the Chinese herbal medicine raw materials or products used in the study and their batch identifiers at each relevant stage. If the researchers collected the raw materials themselves, give the collection date or period. State explicitly if batch identifiers were not assigned or could not be obtained."
       },
       "trace": "Q06；原修订号 R06",
       "change": {
@@ -198,7 +198,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告中药受试物及其制备过程中涉及的原料和中间产物（如有）是否经过鉴定（如适用）。对于已鉴定的对象，应报告鉴定方法、结果及鉴定机构或人员相关信息。无法获取相关鉴定信息时，应明确说明。",
-        "en": "Report whether the Chinese herbal medicine test material and the raw materials and intermediates involved in its preparation, if any, were authenticated, as applicable. For materials that were authenticated, report the methods, results and relevant information about the organisation or personnel responsible. State explicitly if relevant authentication information could not be obtained."
+        "en": "Where applicable, state whether the Chinese herbal medicine test material and any raw materials or intermediate products involved in its preparation were authenticated. For each material authenticated, report the methods, results and relevant details about the organisation or personnel responsible. State explicitly if relevant authentication information was unavailable."
       },
       "trace": "Q08；原修订号 R08a",
       "change": {
@@ -219,7 +219,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告凭证标本及留样的保存情况，包括保存地点、编号及其与研究实际使用材料批次的对应关系，并建议说明其可获取性。",
-        "en": "Report the retention of voucher specimens and retained samples, including where they are stored, their identifiers and how they correspond to the batches actually used in the study. Reporting whether they are accessible is also recommended."
+        "en": "Report whether voucher specimens or samples were retained. Give their storage locations and identifiers, and indicate which study batches they correspond to. We recommend stating whether the specimens and samples are accessible."
       },
       "trace": "Q08；原修订号 R08b",
       "change": {
@@ -261,7 +261,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若提取由研究者实施，应报告提取原料的投料量、提取溶剂的种类及浓度、料液比及单位、提取方法及相关工艺参数（如温度、压力、提取次数及每次时长），以及所得提取物的质量或体积、收率或药材–提取物比例（如适用）。",
-        "en": "If extraction was performed by the researchers, report the amount of starting material, solvent type and concentration, material-to-solvent ratio and units, extraction method and relevant process parameters (e.g. temperature, pressure, number of extractions and duration of each), and the mass or volume of the resulting extract, yield or medicinal material-to-extract ratio, as applicable."
+        "en": "If the researchers performed the extraction, report the amount of starting material, solvent type and concentration, and the material-to-solvent ratio and units. Report the extraction method and relevant process parameters, such as temperature, pressure, number of extraction cycles and the duration of each cycle. Where applicable, report the mass or volume of the resulting extract, the yield or the medicinal material-to-extract ratio."
       },
       "trace": "Q10；原修订号 R10",
       "change": {
@@ -303,7 +303,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若给药制剂由研究者制备或配制，应报告具体方法及所用溶媒或辅料的种类及用量（如适用），并报告最终给药制剂中所含中药的浓度或含量及其单位，明确其以何种方式表示（如生药当量、提取物质量或单体化合物质量）。",
-        "en": "If the formulation for administration was prepared or formulated by the researchers, report the specific method and, as applicable, the types and quantities of vehicles or excipients used. Report the concentration or content of Chinese herbal medicine in the final formulation and its units, stating how it is expressed (e.g. as crude medicinal material equivalent, extract mass or mass of a single compound)."
+        "en": "If the researchers prepared or formulated the product for administration, describe the method and report the types and amounts of vehicles or excipients used, where applicable. Also report the concentration or content of Chinese herbal medicine in the final formulation, with units. Specify what the value represents, for example the crude medicinal material equivalent, extract mass or mass of a single compound."
       },
       "trace": "Q12；原修订号 R12",
       "change": {
@@ -325,7 +325,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若对中药受试物或其制备过程中涉及的原料和中间产物开展了化学表征，或获取了相关化学表征信息，应报告表征对象、结果及数据来源。若有成分定量信息，应报告相关成分的名称及含量，或某类成分的总量，并注明单位。若由研究者开展化学表征，应报告分析方法、仪器、关键分析条件及所用对照品等对照材料的来源（如有）。涉及色谱分析或化学指纹图谱分析时，应说明原始色谱图或化学指纹图谱是否可获取及其获取途径。",
-        "en": "If chemical characterisation was performed on the Chinese herbal medicine test material or the raw materials and intermediate products involved in its preparation, or if relevant characterisation information was obtained, report what was characterised, the results and the data sources. If quantitative constituent data are available, report the names and amounts of the relevant constituents, or the total amount of a constituent class, and specify the units. If researchers performed the characterisation, report the analytical methods, instruments, key analytical conditions and sources of reference materials such as reference standards, if any. For chromatographic or chemical fingerprint analysis, state whether the original chromatograms or chemical fingerprints are available and how to access them."
+        "en": "If chemical characterisation was performed or relevant characterisation information was obtained, report which materials were characterised, the results and the data sources. This applies to the Chinese herbal medicine test material and any raw materials or intermediate products used in its preparation. If quantitative data are available, report the constituent names and amounts, or the total amount of a class of constituents, with units. If the researchers performed the characterisation, report the analytical methods, instruments and key analytical conditions. Also report the sources of any reference materials, including reference standards. For chromatographic or chemical fingerprint analysis, state whether the original chromatograms or fingerprints are available and how to access them."
       },
       "trace": "Q13、Q14；原修订号 R13",
       "change": {
@@ -343,11 +343,11 @@ globalThis.SURVEY = {
       ],
       "title": {
         "zh": "质量控制检测与结果",
-        "en": "Quality-control testing and results"
+        "en": "Quality control testing and results"
       },
       "text": {
         "zh": "应报告是否开展质量控制检测。若开展，应报告检测项目、方法、适用的验收标准及各批次的检测结果与判定结果。存在不合格材料时，应报告其处理方式。",
-        "en": "Report whether quality-control testing was performed. If it was, report what was tested, the methods, applicable acceptance criteria, and the test results and acceptance decisions for each batch. Report how any nonconforming materials were handled."
+        "en": "State whether quality control testing was performed. If so, report the tests performed, the methods and any applicable acceptance criteria. For each batch, report the test results and the acceptance decision. If any materials failed to meet the acceptance criteria, report how they were handled."
       },
       "trace": "Q15、Q16；原修订号 R15",
       "change": {
@@ -372,7 +372,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若研究采用疾病、证候或病证结合动物模型，应报告模型建立的判定标准及其来源、判定时点，以及未达标动物的处理方式（如有）。涉及中医证候时，还应报告证候名称及支持该模型反映相应证候特征的证据；缺乏相关验证证据时，应明确说明。若以动物达到特定状态作为造模操作的终止条件，应报告该状态及其具体判定标准。",
-        "en": "For studies using disease, TCM pattern or combined disease–pattern animal models, report the criteria for confirming model establishment and their sources, when the assessment took place, and how animals that did not meet the criteria were handled, if any. If a TCM pattern is involved, also report the pattern name and the evidence that the model reflects features of that pattern. State explicitly if relevant validation evidence is lacking. If reaching a specified state is the stopping condition for model induction, report that state and its specific decision criteria."
+        "en": "For animal models of disease, a TCM pattern, or a combination of both, report the criteria for confirming model establishment and their sources. Report when the assessment took place and how any animals that failed to meet the criteria were handled. If the model involves a TCM pattern, name the pattern and report the evidence that the model reflects its features. State explicitly if relevant validation evidence is lacking. If model induction stops when animals reach a specified state, describe that state and give the criteria used to determine whether they reached it."
       },
       "trace": "Q01、Q17、Q18、Q19、Q22；原修订号 R16",
       "change": {
@@ -436,7 +436,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应报告中药干预方案的理论、文献或传承出处；若为自拟方案，应明确说明；当采用个体化加减方或随证加减时，报告药味加减或药味用量调整的依据或标准。",
-        "en": "Report the theoretical, literature-based or traditional source of the Chinese herbal medicine intervention regimen. State explicitly if the regimen was developed by the researchers. Where a formula was individualised or modified according to TCM patterns, report the basis or criteria for adding or removing ingredients or adjusting their amounts."
+        "en": "Report the theoretical, published or traditional sources of the Chinese herbal medicine intervention regimen. State explicitly if the researchers developed the regimen themselves. For individualised formula modifications or adjustments based on a TCM pattern, report the rationale or criteria for adding or removing ingredients or adjusting their amounts."
       },
       "trace": "Q23；原修订号 R22",
       "change": {
@@ -453,11 +453,11 @@ globalThis.SURVEY = {
       ],
       "title": {
         "zh": "给药剂量与疗程的依据及剂量表达",
-        "en": "Rationale for dose and treatment duration, and dose expression"
+        "en": "Choice of dose and treatment duration, and dose expression"
       },
       "text": {
         "zh": "应说明中药给药剂量及疗程是如何确定的，包括实际采用的依据及其来源；若无明确依据，应如实说明。明确给药剂量的计量对象及单位。使用中药提取物或制剂时，如适用，应同时报告实际给药剂量及其对应的生药当量。涉及剂量换算时，应报告换算方法及相关参数；无法获取所需换算信息时，应明确说明。",
-        "en": "Explain how the Chinese herbal medicine dose and treatment duration were determined, including the actual rationale and its sources. State explicitly if there was no clear rationale. Specify what the dose quantifies and the units used. For Chinese herbal medicine extracts or preparations, report both the dose actually administered and its crude medicinal material equivalent, as applicable. If a dose conversion was used, report the method and relevant parameters. State explicitly if the information needed for conversion cannot be obtained."
+        "en": "Explain how the dose and treatment duration were determined, including the rationale used and its sources. State explicitly if there was no clear rationale. Specify what material the dose refers to and give the units. For Chinese herbal medicine extracts or preparations, report the dose administered and its crude medicinal material equivalent where applicable. If the dose was converted, report the conversion method and relevant parameters. State explicitly if the information needed for the conversion was unavailable."
       },
       "trace": "Q24；原修订号 R23",
       "change": {
@@ -478,7 +478,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "当中医理论实际参与干预选择时，报告相关证候、治法或传统功效等选择依据，并与机制证据区分。若依据实验药理或其他科学证据选择干预，应如实报告该依据。",
-        "en": "Where TCM theory informed intervention selection, report the relevant basis for the choice, such as the pattern, therapeutic principle or traditional action, and distinguish this rationale from mechanistic evidence. If the intervention was selected on the basis of experimental pharmacology or other scientific evidence, report that basis as used."
+        "en": "If TCM theory informed the choice of intervention, report the relevant pattern, therapeutic principle or traditional action, as applicable. Distinguish this rationale from evidence about the mechanism of action. If experimental pharmacology or other scientific evidence informed the choice, report the evidence used."
       },
       "trace": "Q25；原修订号 R24",
       "change": {
@@ -520,7 +520,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若在讨论中运用中医理论解释研究结果，应说明相关中医理论与本研究实际获得的药效、药效物质或药理机制等方面的研究结果之间的联系。",
-        "en": "If TCM theory is used to interpret the results in the discussion, explain how the relevant theory relates to the findings actually obtained, such as findings on pharmacological effects, the substances responsible for those effects or pharmacological mechanisms."
+        "en": "If the discussion uses TCM theory to interpret the results, explain how the theory relates to the study’s findings. These may include findings on pharmacological effects, active constituents or pharmacological mechanisms."
       },
       "trace": "Q28；原修订号 R27",
       "change": {
@@ -562,7 +562,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "报告实际影响本研究的中药相关局限，如证候动物模型向人类证候转化的局限、复方多成分机制尚未完全阐明、药材质量控制、批次差异等。",
-        "en": "Report Chinese herbal medicine-related limitations that actually affected the study, such as limitations of translating animal models of TCM patterns to human patterns, incompletely elucidated mechanisms of multi-ingredient formulas, medicinal material quality control or batch differences."
+        "en": "Report any limitations related to Chinese herbal medicine that affected this study. Examples include the limited applicability of animal models of TCM patterns to corresponding patterns in humans, incomplete understanding of how multi-ingredient formulas work, medicinal material quality control and batch differences."
       },
       "trace": "Q30；原修订号 R29",
       "change": {
@@ -583,7 +583,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "若研究以特定疾病或中医证候为研究对象，宜在标题中明确相应的疾病或证候名称。采用病证结合动物模型时，宜同时列明疾病及证候名称，若标题篇幅受限，应在摘要中明确二者。",
-        "en": "If the study focuses on a specific disease or TCM pattern, the relevant disease or pattern name should preferably be specified in the title. For a combined disease–pattern animal model, it is preferable to name both the disease and the pattern. If title length precludes this, specify both in the abstract."
+        "en": "When a study focuses on a specific disease or TCM pattern, preferably name it in the title. When the animal model combines a disease and a TCM pattern, preferably name both in the title. If the title length limit prevents this, name both in the abstract."
       },
       "trace": "Q31；原修订号 R30",
       "change": {

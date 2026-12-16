@@ -26,7 +26,9 @@ const labels = {
     feedback:"首轮评分与研究组回复", cohortFeedback:"首轮评分概况",
     servicePending:"第二轮收件尚未开放。", testCollection:"第二轮收件测试", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
     unable:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
-    submitHead:"检查与提交", goUnanswered:"前往首个未作答条目", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
+    submitHead:"检查与提交", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
+    submitHelp:"请为 27 项逐一评分。如有漏评，点击「提交答卷」会跳到第一道未评分的题目。",
+    submitInvite:"请打开邀请邮件中的专属链接填写并提交答卷。", submittedFinal:"答卷已提交",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
     details:"查看 1–9 分各分值人数", old:"查看首轮原题", expertSummary:"专家意见摘要", teamReply:"研究组如何处理",
@@ -46,47 +48,49 @@ const labels = {
     demoConfirmationText:"这是本地预览。确认后会显示模拟提交结果，答卷不会发出。", demoDone:"本地模拟提交已完成。", cancel:"返回检查", confirm:"确认提交",
   },
   en: {
-    skip:"Skip to questionnaire", eyebrow:"Delphi round 2", title:"ARRIVE-CHM reporting guideline for animal studies of Chinese herbal medicine",
-    intro:"Rate the importance of including each of the following 27 candidate items in the ARRIVE-CHM extension checklist. For conditional items, rate them in the situations where they apply.",
+    skip:"Skip to questionnaire", eyebrow:"Round 2 Delphi survey", title:"ARRIVE-CHM extension to ARRIVE 2.0 for animal studies of Chinese herbal medicine",
+    intro:"Rate the importance of including each of the following 27 candidate items in the ARRIVE-CHM extension checklist. For items that apply only under certain conditions, rate their importance in those situations.",
     guide:"Instructions", guideParagraphs:[
-      "Thank you for your Round 1 ratings, written comments and suggestions for new items. The research team carefully read each expert’s feedback. Using the Round 1 ratings and comments, we revised the candidate wording item by item, drawing on the ARRIVE 2.0 checklist and its Explanation and Elaboration as well as the Round 1 ARRIVE-CHM extension items.",
-      "Of the 32 Round 1 items, 25 met the threshold for provisional inclusion and seven did not reach consensus. The Round 1 items yielded 26 revised candidates, and one further candidate came from an expert’s suggestion. The relevant item pages show ratings for the original Round 1 items, summaries of comments and the research team’s responses.",
-      "After Round 2, we will use the prespecified consensus criteria in the study protocol and the distribution of valid importance ratings to classify each item as consensus for inclusion, consensus for exclusion, or no consensus. Please independently rate the importance of including each of the 27 candidate items based on its current wording.",
-      "Select an R-numbered card to open its rating page. When you use your invitation link, the system saves your progress automatically so you can return later.",
+      "Thank you for your Round 1 ratings, written comments and suggestions for new items. The research team carefully read each expert’s feedback and considered it alongside the Round 1 ratings. We revised each candidate item after checking it against the ARRIVE 2.0 checklist, its Explanation and Elaboration document, and the Round 1 ARRIVE-CHM extension items.",
+      "Of the 32 Round 1 items, 25 met the threshold for provisional inclusion and seven did not reach consensus. The revisions to the Round 1 items yielded 26 candidates. One additional candidate came from an expert’s suggestion. Where relevant, the item page shows the original Round 1 ratings, a summary of comments and the research team’s response.",
+      "After Round 2, we will apply the prespecified consensus criteria in the study protocol to the distribution of valid importance ratings for each item. This will determine whether there is consensus to include it, consensus to exclude it, or no consensus. Please independently rate the importance of including each of the 27 candidate items based on its Round 2 wording.",
+      "Select a card labelled with an R number to open its rating page. When you use your personal invitation link, your progress is saved automatically. You can return to the survey later.",
     ],
-    pfSummary:"Expert information", pfDone:"Completed", pfTodo:"To complete",
-    pfNote:"The research team uses your name and email to identify your response and contact you later.",
-    pfName:"Name", pfEmail:"Email", pfTitle:"Title / position", pfYears:"Years of experience", pfOrg:"Institution / country",
-    pfGroup:"Primary expertise group (choose one)", pfSecondary:"Secondary expertise (choose any)", pfFam:"Familiarity with this topic (choose one)",
-    pfBasis:"How much each source influenced your judgements (one answer per row; used only for a descriptive expertise-coefficient analysis, not to weight items)",
+    pfSummary:"Expert information", pfDone:"Completed", pfTodo:"Incomplete",
+    pfNote:"The research team uses your name and email address only to identify your response and contact you later.",
+    pfName:"Name", pfEmail:"Email", pfTitle:"Professional title", pfYears:"Years of experience", pfOrg:"Institution / country or region",
+    pfGroup:"Primary area of expertise (select one)", pfSecondary:"Secondary areas of expertise (select all that apply)", pfFam:"Familiarity with this topic (select one)",
+    pfBasis:"How much did each source influence your judgement? Select one option per row. These answers are used only to describe expert authority coefficients. Item ratings are analysed independently of these answers.",
     profileMissing:"Enter your name and a valid email address.", profileYears:"Enter years of experience as a whole number between 0 and 80.",
     library:"Item overview", where:"Item {i} of {n}", answered:"Answered", notRated:"Not rated", hasNote:"Comment added", itemList:"Item list",
     essential:"Essential 10", recommended:"Recommended Set", outside:"Proposed title items",
-    table1:"Table 1. ARRIVE 2.0 and the Chinese herbal medicine extensions", tableIntro:"Use the ARRIVE 2.0 items for context. Select an R-numbered extension card to rate it.",
+    table1:"Table 1. ARRIVE 2.0 and the Chinese herbal medicine extensions", tableIntro:"Use the ARRIVE 2.0 items for context. Select a card labelled with an R number to rate that item.",
     all:"Show all ARRIVE items", extended:"Show items with extensions", english:"Show ARRIVE English text", noExt:"No separate item to rate",
-    table2:"Table 2. Chinese herbal medicine extensions for ARRIVE 9a (experimental procedures)", table2Intro:"The 16 proposed items under this ARRIVE item are grouped by topic.",
+    table2:"Table 2. Chinese herbal medicine extension items for ARRIVE 2.0 item 9a (Experimental procedures)", table2Intro:"The 16 proposed items under this ARRIVE item are grouped by topic.",
     goto2:"Go to Table 2", callout2:"See R03–R18 for the 16 proposed extensions under this item.",
     parent:"Corresponding ARRIVE 2.0 item", requirement:"Proposed Round 2 reporting requirement",
-    feedback:"Round 1 ratings and research team response", cohortFeedback:"Round 1 results at a glance",
+    feedback:"Round 1 ratings and research team responses", cohortFeedback:"Round 1 rating summary",
     servicePending:"Round 2 submissions are not open yet.", testCollection:"Round 2 submission test", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
-    unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Item comments (optional)", overall:"Other comments (optional)",
-    submitHead:"Review and submit", goUnanswered:"Go to the first unanswered item", save:"Save draft", submit:"Submit response", revise:"Submit revision", back:"Back to overview",
+    unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Comments on this item (optional)", overall:"Additional comments (optional)",
+    submitHead:"Review and submit", save:"Save draft", submit:"Submit response", revise:"Submit revised response", back:"Back to overview",
+    submitHelp:"Rate all 27 items before submitting. If you missed an item, the button takes you to the first unrated item.",
+    submitInvite:"Open the personal link in your invitation email to complete and submit the questionnaire.", submittedFinal:"Response submitted",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
-    n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Ratings by expert group",
+    n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Rating distributions by expert group",
     details:"View counts for ratings 1–9", old:"View the original Round 1 item", expertSummary:"Summary of expert comments", teamReply:"How the research team responded",
     personal:"Your Round 1 rating", noFeedback:"Round 1 ratings and feedback are currently unavailable.",
     noComments:"No comments directly addressed this item.",
-    merged:"This proposed item combines several Round 1 items. Their ratings and responses are shown separately.",
-    newItem:"This item was suggested in Round 1 and is being rated for the first time.", newSuggestion:"Round 1 suggestion: Report the qualifications, training and experience of personnel where pattern identification, individualised formula selection or adjustments rely on TCM expertise.",
+    merged:"This candidate item combines several Round 1 items. Each original item has its own ratings and research team response below.",
+    newItem:"This item was suggested in Round 1 and is being rated for the first time.", newSuggestion:"Round 1 suggestion: When decisions about pattern identification, individualised formula selection or pattern-based formula adjustments rely on traditional Chinese medicine (TCM) expertise, report the decision-makers’ qualifications, training and experience.",
     newReply:"The research team adopted this as a conditional reporting item. It applies when the relevant decisions rely on TCM expertise.",
     placementBefore:"Report routine housing and diet under this ARRIVE item. Special environmental or dietary conditions used to induce a model are addressed in the proposed Explanation and Elaboration for ",
     placementItem:"R16 (model establishment and TCM pattern assessment)", placementAfter:".", round1Snapshot:"32 Round 1 items · Rating snapshot from 13 December 2026",
     snapshotN:"provided responses", complete:"answered all items", inclusion:"items met the provisional inclusion threshold", noConsensus:"items did not reach consensus", exclusion:"items met the provisional exclusion threshold",
     deadline:"Deadline", contact:"Contact", invite:"A valid Round 2 invitation link is required.", unavailable:"Round 2 is temporarily unavailable. Reopen your invitation link to try again.",
-    ready:"Save a draft to continue later.", pending:"You have unsaved changes.", saving:"Saving…", saved:"Draft saved",
-    fail:"The server has not confirmed the operation. Please retry.", conflict:"This response was updated in another page. Reopen your invitation link to review it.", locked:"This response is locked.",
+    ready:"Your progress is saved automatically.", pending:"You have unsaved changes.", saving:"Saving…", saved:"Draft saved",
+    fail:"The server could not confirm this action. Please try again.", conflict:"Your response was updated in another tab or window. Reopen your invitation link to review it.", locked:"This response is locked.",
     access:"This invitation is invalid or expired.", receipt:"Submitted. Receipt", incomplete:"Please select a rating from 1 to 9 for all 27 items.",
-    confirmation:"Submit your response?", confirmationText:"Keep the receipt shown after submission.", demoConfirmation:"Confirm a test submission?",
+    confirmation:"Submit your response?", confirmationText:"Please keep the receipt number shown after you submit.", demoConfirmation:"Confirm a test submission?",
     demoConfirmationText:"This preview shows a test confirmation. Your response will not be sent.", demoDone:"Test submission completed in this preview.", cancel:"Review answers", confirm:"Submit response",
   },
 };
@@ -632,6 +636,7 @@ function profilePanel() {
   return panel;
 }
 function checkAndSubmit() {
+  if (busy || (!preview && (!session || session.closed))) return;
   const firstMissing = content.items.find(item => !hasRating(item.id));
   if (firstMissing) {
     missingItem = firstMissing.id;
@@ -666,19 +671,26 @@ function exportBox() {
   area.addEventListener("input", () => { form.note=area.value; onEdit(); });
   label.htmlFor = area.id;
   box.append(progressText,label,area);
-  if (preview || (session && !session.closed)) {
-    const controls = el("div",undefined,"btnrow");
-    if (session) {
-      const save = button(t().save,()=>persist(false));
-      save.id = "save";
-      controls.append(save);
-    }
-    const complete = countAnswered() === content.items.length;
-    const actionLabel = complete ? (session?.receipt ? t().revise : t().submit) : t().goUnanswered;
-    const action = button(actionLabel,checkAndSubmit,"btn primary big");
-    action.id = complete ? "submit" : "go-unanswered";
-    controls.append(action);
-    box.append(controls);
+  const controls = el("div",undefined,"btnrow");
+  if (session && !session.closed) {
+    const save = button(t().save,()=>persist(false));
+    save.id = "save";
+    controls.append(save);
+  }
+  const finalised = session?.closed && session.receipt;
+  const submit = button(finalised ? t().submittedFinal : session?.receipt ? t().revise : t().submit,
+    checkAndSubmit,"btn primary big");
+  submit.id = "submit";
+  controls.append(submit);
+  box.append(controls);
+  const help = !preview && !session ? t().submitInvite :
+    session?.closed ? t().locked :
+    countAnswered() < content.items.length ? t().submitHelp : "";
+  if (help) {
+    const text = el("p",help,"quiet");
+    text.id = "submit-help";
+    submit.setAttribute("aria-describedby",text.id);
+    box.append(text);
   }
   const status = el("p",undefined,"status");
   status.dataset.status = "";
@@ -770,7 +782,7 @@ function updateStatus() {
   const canEdit = preview || (session && !session.closed && !submitting);
   for (const field of document.querySelectorAll("[data-entry]")) field.disabled = !canEdit;
   if ($("save")) $("save").disabled = busy || changed === saved;
-  if ($("submit")) $("submit").disabled = busy;
+  if ($("submit")) $("submit").disabled = busy || !canEdit;
   $("confirm").disabled = busy;
   const warning = document.querySelector("[data-incomplete]");
   if (warning) warning.hidden = current !== missingItem || hasRating(current);
