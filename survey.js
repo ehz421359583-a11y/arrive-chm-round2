@@ -24,7 +24,7 @@ const labels = {
     goto2:"前往表 2", callout2:"本分项有 16 项中药扩展，见 R03–R18。",
     parent:"对应的 ARRIVE 2.0 原条目", requirement:"第二轮候选中药扩展报告要求",
     feedback:"首轮评分与研究组回复", cohortFeedback:"首轮评分概况",
-    servicePending:"第二轮收件尚未开放。", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
+    servicePending:"第二轮收件尚未开放。", testCollection:"第二轮收件测试", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
     unable:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
     submitHead:"检查与提交", goUnanswered:"前往首个未作答条目", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
@@ -68,7 +68,7 @@ const labels = {
     goto2:"Go to Table 2", callout2:"See R03–R18 for the 16 proposed extensions under this item.",
     parent:"Corresponding ARRIVE 2.0 item", requirement:"Proposed Round 2 reporting requirement",
     feedback:"Round 1 ratings and research team response", cohortFeedback:"Round 1 results at a glance",
-    servicePending:"Round 2 submissions are not open yet.", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
+    servicePending:"Round 2 submissions are not open yet.", testCollection:"Round 2 submission test", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
     unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Item comments (optional)", overall:"Other comments (optional)",
     submitHead:"Review and submit", goUnanswered:"Go to the first unanswered item", save:"Save draft", submit:"Submit response", revise:"Submit revision", back:"Back to overview",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
@@ -105,6 +105,7 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const apiBaseUrl = globalThis.ARRIVE_ROUND2_SITE.apiBaseUrl;
 const serviceAvailable = apiBaseUrl.startsWith("https://");
+const testCollection = globalThis.ARRIVE_ROUND2_SITE.testCollection === true;
 let lang = params.get("lang") === "en" || (!params.has("lang") && location.pathname.endsWith("/en.html")) ? "en" : "zh";
 const localFile = location.protocol === "file:";
 const preview = localFile || params.get("preview") === "1";
@@ -701,8 +702,9 @@ function overviewPage() {
   mast.append(p);
   if (session?.settings.deadline) mast.append(el("p",t().deadline+" · "+formattedDate(session.settings.deadline),"q"));
   if (session?.settings.contact) mast.append(el("p",t().contact+" · "+session.settings.contact,"q"));
+  const invitationHint = testCollection ? t().servicePending : t().invite;
   const banner = localFile ? "" : preview ? t().preview : !serviceAvailable ? t().servicePending :
-    !session ? t()[message] ?? t().invite : session.closed ? t().locked : "";
+    !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection ? t().testCollection : "";
   if (banner) mast.append(el("p",banner,"notice"));
   const guide = el("div",undefined,"fold-body");
   guide.append(...t().guideParagraphs.map(paragraph => el("p",paragraph)),legend());
