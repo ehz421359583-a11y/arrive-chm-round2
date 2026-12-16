@@ -26,7 +26,7 @@ const labels = {
     feedback:"首轮评分与研究组回复", cohortFeedback:"首轮评分概况",
     servicePending:"第二轮收件尚未开放。", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
     uj:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
-    submitHead:"检查与提交", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
+    submitHead:"检查与提交", goUnanswered:"前往首个未作答条目", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
     details:"查看 1–9 分各分值人数", old:"查看首轮原题", expertSummary:"专家意见摘要", teamReply:"研究组如何处理",
@@ -69,7 +69,7 @@ const labels = {
     feedback:"Round 1 ratings and research team response", cohortFeedback:"Round 1 results at a glance",
     servicePending:"Round 2 submissions are not open yet.", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
     uj:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Item comments (optional)", overall:"Other comments (optional)",
-    submitHead:"Review and submit", save:"Save draft", submit:"Submit response", revise:"Submit revision", back:"Back to overview",
+    submitHead:"Review and submit", goUnanswered:"Go to the first unanswered item", save:"Save draft", submit:"Submit response", revise:"Submit revision", back:"Back to overview",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
     n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Ratings by expert group",
     details:"View counts for ratings 1–9", old:"View the original Round 1 item", expertSummary:"Summary of expert comments", teamReply:"How the research team responded",
@@ -118,6 +118,7 @@ let submissionKey = "";
 let showEnglish = false;
 let extendedOnly = false;
 let current = "";
+let missingItem = "";
 const sessionKey = "arrive-r2-v13.invite";
 const t = () => labels[lang];
 
@@ -423,7 +424,7 @@ function navigation(item, mobile) {
   nav.setAttribute("aria-label", t().itemList);
   const i = content.items.indexOf(item);
   const prev = content.items[i-1];
-  const next = content.items[i+1];
+  const next = item.id === missingItem ? undefined : content.items[i+1];
   const suffix = mobile ? " small" : "";
   const back = prev ? anchor(t().prev,"#"+prev.id,"btn"+suffix) : button(t().prev,()=>{},"btn"+suffix);
   if (!prev) back.disabled = true;
@@ -474,6 +475,7 @@ function ratePanel(item) {
   note.append(label,area,status);
   const warning = el("p",t().incomplete,"notice answer-missing");
   warning.dataset.incomplete = "";
+  warning.tabIndex = -1;
   warning.hidden = true;
   side.append(warning,field,note,navigation(item,false));
   return side;
@@ -618,6 +620,7 @@ function profilePanel() {
 function checkAndSubmit() {
   const firstMissing = content.items.find(item => form.answers[item.id]?.score == null);
   if (firstMissing) {
+    missingItem = firstMissing.id;
     message = "incomplete";
     go("#"+firstMissing.id);
     return;
@@ -656,9 +659,11 @@ function exportBox() {
       save.id = "save";
       controls.append(save);
     }
-    const send = button(session?.receipt?t().revise:t().submit,checkAndSubmit,"btn primary big");
-    send.id = "submit";
-    controls.append(send);
+    const complete = countAnswered() === content.items.length;
+    const actionLabel = complete ? (session?.receipt ? t().revise : t().submit) : t().goUnanswered;
+    const action = button(actionLabel,checkAndSubmit,"btn primary big");
+    action.id = complete ? "submit" : "go-unanswered";
+    controls.append(action);
     box.append(controls);
   }
   const status = el("p",undefined,"status");
@@ -680,7 +685,7 @@ function overviewPage() {
   meter.setAttribute("aria-label",t().answered);
   const status = el("span",undefined,"savenote");
   status.dataset.status = "";
-  p.append(total,meter,status,anchor(t().submitHead,"#export","btn primary small"));
+  p.append(total,meter,status);
   mast.append(p);
   if (session?.settings.deadline) mast.append(el("p",t().deadline+" · "+formattedDate(session.settings.deadline),"q"));
   if (session?.settings.contact) mast.append(el("p",t().contact+" · "+session.settings.contact,"q"));
@@ -712,13 +717,19 @@ function render(navigate = false) {
   $("confirm").textContent = t().confirm;
   const hash = location.hash.slice(1);
   current = byId.has(hash) ? hash : "";
+  if (missingItem && missingItem !== current) {
+    missingItem = "";
+    if (message === "incomplete") message = "";
+  }
   if (current) itemPage(byId.get(current));
   else overviewPage();
   showProgress();
   updateStatus();
   if (navigate) {
-    const target = current ? document.querySelector(".item-h") : document.getElementById(hash);
-    if (current) window.scrollTo(0,0);
+    const warning = document.querySelector("[data-incomplete]:not([hidden])");
+    const target = current ? warning ?? document.querySelector(".item-h") : document.getElementById(hash);
+    if (warning) warning.scrollIntoView({block:"center"});
+    else if (current) window.scrollTo(0,0);
     else if (target) target.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     if (current || target?.matches("a,button,#export")) target.focus({preventScroll:true});
@@ -745,8 +756,9 @@ function updateStatus() {
   for (const field of document.querySelectorAll("[data-entry]")) field.disabled = !canEdit;
   if ($("save")) $("save").disabled = busy || changed === saved;
   if ($("submit")) $("submit").disabled = busy;
+  $("confirm").disabled = busy;
   const warning = document.querySelector("[data-incomplete]");
-  if (warning) warning.hidden = message !== "incomplete";
+  if (warning) warning.hidden = current !== missingItem || form.answers[current]?.score != null;
   const profileState = $("expert-state");
   if (profileState) {
     const profile = form.profile ?? {};
@@ -766,7 +778,7 @@ function updateStatus() {
   }
   $("session-status").textContent = line;
   for (const status of document.querySelectorAll("[data-status]")) {
-    status.textContent = (warning && message === "incomplete") || profileMessage() ? "" : line;
+    status.textContent = (warning && !warning.hidden && message === "incomplete") || profileMessage() ? "" : line;
   }
 }
 function onEdit() {
