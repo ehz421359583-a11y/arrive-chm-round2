@@ -650,6 +650,7 @@ function checkAndSubmit() {
     go("#expert-info");
     return;
   }
+  clearTimeout(timer);
   const dialog = $("confirmation");
   dialog.returnValue = "";
   dialog.showModal();
@@ -840,7 +841,7 @@ async function api(endpoint, body) {
 }
 
 async function persist(final) {
-  if (!session || busy || session.closed || (!final && changed === saved)) return;
+  if (!session || busy || session.closed || (!final && (changed === saved || $("confirmation").open))) return;
   clearTimeout(timer);
   const revision = changed;
   const body = { round: 2, version: content.version, lang, sequence: session.sequence, ...form };
@@ -884,7 +885,10 @@ async function persist(final) {
 
 window.addEventListener("hashchange",()=>render(true));
 $("confirmation").addEventListener("close",()=> {
-  if ($("confirmation").returnValue !== "ok") return;
+  if ($("confirmation").returnValue !== "ok") {
+    if (!preview) persist(false);
+    return;
+  }
   if (preview) {
     message = "demoDone";
     updateStatus();
