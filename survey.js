@@ -25,7 +25,7 @@ const labels = {
     parent:"对应的 ARRIVE 2.0 原条目", requirement:"第二轮候选中药扩展报告要求",
     feedback:"首轮评分与研究组回复", cohortFeedback:"首轮评分概况",
     servicePending:"第二轮收件尚未开放。", preview:"内部预览 · 可试填", ratingLabel:"纳入指南的重要性", bands:["不重要","重要但非关键，或尚不确定","关键，应纳入"],
-    uj:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
+    unable:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
     submitHead:"检查与提交", goUnanswered:"前往首个未作答条目", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
@@ -41,7 +41,7 @@ const labels = {
     deadline:"截止时间", contact:"联系人", invite:"需要有效的第二轮邀请链接。", unavailable:"暂时无法访问第二轮服务，请重新打开邀请链接。",
     ready:"可保存草稿后继续填写。", pending:"尚有更改待保存。", saving:"正在保存…", saved:"草稿已保存",
     fail:"操作尚未确认，请重试。", conflict:"答卷已在另一页面更新。请重新打开邀请链接核对。", locked:"当前答卷已锁定。",
-    access:"邀请链接无效或已过期。", receipt:"已提交，回执", incomplete:"请完成全部 27 项。无法判断时可选择“无法判断”。",
+    access:"邀请链接无效或已过期。", receipt:"已提交，回执", incomplete:"请为全部 27 项评分。每项请选择 1–9 分。",
     confirmation:"确认正式提交？", confirmationText:"提交完成后请保留页面显示的回执。", demoConfirmation:"确认模拟提交？",
     demoConfirmationText:"这是本地预览。确认后会显示模拟提交结果，答卷不会发出。", demoDone:"本地模拟提交已完成。", cancel:"返回检查", confirm:"确认提交",
   },
@@ -69,7 +69,7 @@ const labels = {
     parent:"Corresponding ARRIVE 2.0 item", requirement:"Proposed Round 2 reporting requirement",
     feedback:"Round 1 ratings and research team response", cohortFeedback:"Round 1 results at a glance",
     servicePending:"Round 2 submissions are not open yet.", preview:"Internal preview · Practice mode", ratingLabel:"Importance for inclusion", bands:["Not important","Important but not critical, or uncertain","Critical; should be included"],
-    uj:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Item comments (optional)", overall:"Other comments (optional)",
+    unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Item comments (optional)", overall:"Other comments (optional)",
     submitHead:"Review and submit", goUnanswered:"Go to the first unanswered item", save:"Save draft", submit:"Submit response", revise:"Submit revision", back:"Back to overview",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
     n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Ratings by expert group",
@@ -85,7 +85,7 @@ const labels = {
     deadline:"Deadline", contact:"Contact", invite:"A valid Round 2 invitation link is required.", unavailable:"Round 2 is temporarily unavailable. Reopen your invitation link to try again.",
     ready:"Save a draft to continue later.", pending:"You have unsaved changes.", saving:"Saving…", saved:"Draft saved",
     fail:"The server has not confirmed the operation. Please retry.", conflict:"This response was updated in another page. Reopen your invitation link to review it.", locked:"This response is locked.",
-    access:"This invitation is invalid or expired.", receipt:"Submitted. Receipt", incomplete:"Please answer all 27 items. Choose “Unable to judge” if needed.",
+    access:"This invitation is invalid or expired.", receipt:"Submitted. Receipt", incomplete:"Please select a rating from 1 to 9 for all 27 items.",
     confirmation:"Submit your response?", confirmationText:"Keep the receipt shown after submission.", demoConfirmation:"Confirm a test submission?",
     demoConfirmationText:"This preview shows a test confirmation. Your response will not be sent.", demoDone:"Test submission completed in this preview.", cancel:"Review answers", confirm:"Submit response",
   },
@@ -155,8 +155,12 @@ function fold(title, body, cls = "fold", open = false) {
 function answerFor(id) {
   return form.answers[id] ??= { score: null, comment: "" };
 }
+function hasRating(id) {
+  const score = form.answers[id]?.score;
+  return Number.isInteger(score) && score >= 1 && score <= 9;
+}
 function countAnswered() {
-  return content.items.filter(item => form.answers[item.id]?.score != null).length;
+  return content.items.filter(item => hasRating(item.id)).length;
 }
 function formattedDate(value) {
   return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en", {
@@ -215,7 +219,7 @@ function scoreFeedback(histogram, unable, missing) {
   const part = label => label == null ? "" : "  ·  " + label;
   const text = t().n + " " + stats.n + "  ·  " + t().median + " " + stats.median
     + "  ·  " + t().quartiles + " " + stats.q1 + "–" + stats.q3
-    + part(unable == null ? null : t().uj + " " + unable) + part(missing == null ? null : t().missing + " " + missing);
+    + part(unable == null ? null : t().unable + " " + unable) + part(missing == null ? null : t().missing + " " + missing);
   body.append(el("p", text, "feedback-counts"));
   const grid = el("div", undefined, "feedback-grid");
   stats.bands.forEach((total,i) => {
@@ -291,13 +295,14 @@ function round1Overview() {
 }
 function itemCard(item, inDialog = false) {
   const state = form.answers[item.id];
-  const result = state?.score === "UJ" ? t().uj : state?.score ?? t().notRated;
+  const rated = hasRating(item.id);
+  const result = rated ? state.score : t().notRated;
   const node = anchor("", "#" + item.id, "item");
   node.id = inDialog ? "list-" + item.id : "row-" + item.id;
   const copy = el("span");
   copy.append(el("span", item.title[lang], "item-title"), el("span", item.text[lang].replaceAll("\n"," "), "item-req"));
   const details = el("span", undefined, "item-state");
-  details.append(el("span", result, "badge " + (state?.score === "UJ" ? "cj" : state?.score ? "sc" : "none")));
+  details.append(el("span", result, "badge " + (rated ? "sc" : "none")));
   if (state?.comment) details.append(el("span", t().hasNote, "tag-note"));
   node.append(el("span", item.id, "item-id"), copy, details);
   if (current === item.id) node.setAttribute("aria-current", "true");
@@ -440,8 +445,6 @@ function ratePanel(item) {
   field.dataset.entry = "";
   const scores = el("div",undefined,"scale");
   const hints = el("div",undefined,"bands");
-  const unsure = button(t().uj,()=>choose("UJ"),"btn cjbtn");
-  unsure.dataset.score = "UJ";
   function choose(score) {
     answerFor(item.id).score = score;
     for (const control of field.querySelectorAll("[data-score]")) {
@@ -456,13 +459,12 @@ function ratePanel(item) {
     opt.setAttribute("aria-pressed",String(selected===i));
     scores.append(opt);
   }
-  unsure.setAttribute("aria-pressed",String(selected==="UJ"));
   t().bands.forEach((name,i) => {
     const option = el("span",(i*3+1)+"–"+(i*3+3));
     option.append(el("br"),document.createTextNode(name));
     hints.append(option);
   });
-  field.append(el("legend",t().ratingLabel),scores,hints,unsure);
+  field.append(el("legend",t().ratingLabel),scores,hints);
   const note = el("div");
   const label = el("label",t().comment,"t");
   const area = el("textarea");
@@ -621,7 +623,7 @@ function profilePanel() {
   return panel;
 }
 function checkAndSubmit() {
-  const firstMissing = content.items.find(item => form.answers[item.id]?.score == null);
+  const firstMissing = content.items.find(item => !hasRating(item.id));
   if (firstMissing) {
     missingItem = firstMissing.id;
     message = "incomplete";
@@ -761,7 +763,7 @@ function updateStatus() {
   if ($("submit")) $("submit").disabled = busy;
   $("confirm").disabled = busy;
   const warning = document.querySelector("[data-incomplete]");
-  if (warning) warning.hidden = current !== missingItem || form.answers[current]?.score != null;
+  if (warning) warning.hidden = current !== missingItem || hasRating(current);
   const profileState = $("expert-state");
   if (profileState) {
     const profile = form.profile ?? {};
