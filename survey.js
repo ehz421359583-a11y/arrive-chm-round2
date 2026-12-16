@@ -106,6 +106,7 @@ const params = new URLSearchParams(location.search);
 const apiBaseUrl = globalThis.ARRIVE_ROUND2_SITE.apiBaseUrl;
 const serviceAvailable = apiBaseUrl.startsWith("https://");
 const testCollection = globalThis.ARRIVE_ROUND2_SITE.testCollection === true;
+const formalCollection = globalThis.ARRIVE_ROUND2_SITE.formalCollection === true;
 let lang = params.get("lang") === "en" || (!params.has("lang") && location.pathname.endsWith("/en.html")) ? "en" : "zh";
 const localFile = location.protocol === "file:";
 const preview = localFile || params.get("preview") === "1";
@@ -702,9 +703,9 @@ function overviewPage() {
   mast.append(p);
   if (session?.settings.deadline) mast.append(el("p",t().deadline+" · "+formattedDate(session.settings.deadline),"q"));
   if (session?.settings.contact) mast.append(el("p",t().contact+" · "+session.settings.contact,"q"));
-  const invitationHint = testCollection ? t().servicePending : t().invite;
+  const invitationHint = testCollection && !formalCollection ? t().servicePending : t().invite;
   const banner = localFile ? "" : preview ? t().preview : !serviceAvailable ? t().servicePending :
-    !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection ? t().testCollection : "";
+    !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection && !token.startsWith("r2f_") ? t().testCollection : "";
   if (banner) mast.append(el("p",banner,"notice"));
   const guide = el("div",undefined,"fold-body");
   guide.append(...t().guideParagraphs.map(paragraph => el("p",paragraph)),legend());
