@@ -604,7 +604,7 @@ globalThis.SURVEY = {
       },
       "text": {
         "zh": "应在标题中明确所研究的中药干预名称，避免仅使用“中药”“中草药”“植物药”等泛称。若所用中药干预尚无特定名称，可采用反映其组成或功效特点的描述性表述。",
-        "en": "Specify the name of the Chinese herbal medicine intervention studied in the title. Avoid using only generic terms such as “Chinese medicine”, “Chinese herbal medicine” or “botanical medicine”. If the intervention has no specific name, use a description reflecting its composition or characteristic actions."
+        "en": "Specify the name of the Chinese herbal medicine intervention studied in the title. Avoid using only generic terms such as “Chinese herbal medicine”, “Chinese herbs” or “botanical medicine”. If the intervention has no specific name, use a description reflecting its composition or characteristic actions."
       },
       "trace": "Q32；原修订号 R31",
       "change": {
