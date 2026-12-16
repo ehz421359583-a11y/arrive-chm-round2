@@ -30,7 +30,8 @@ const labels = {
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
     details:"查看 1–9 分各分值人数", old:"查看首轮原题", expertSummary:"专家意见摘要", teamReply:"研究组如何处理",
-    personal:"您的首轮评分", noFeedback:"首轮评分与反馈待核定。", noComments:"未收到直接针对本条的评论。",
+    personal:"您的首轮评分", noFeedback:"第一轮评分与反馈暂未提供。",
+    invitedFeedback:"请通过正式邀请链接查看第一轮评分、意见摘要及研究组回复。", noComments:"未收到直接针对本条的评论。",
     merged:"本项由多道首轮原题合并，各原题分别显示评分与处理。",
     newItem:"本项由首轮建议新增，本轮首次评分。", newSuggestion:"首轮建议：当证候辨识、个体化选方或调整依赖中医药专业判断时，建议说明实际人员的资质、培训和经验。",
     newReply:"研究组采纳并增列条件性报告要求。只有相关决策确实依赖中医药专业判断时，才适用该项。",
@@ -73,7 +74,8 @@ const labels = {
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
     n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Ratings by expert group",
     details:"View counts for ratings 1–9", old:"View the original Round 1 item", expertSummary:"Summary of expert comments", teamReply:"How the research team responded",
-    personal:"Your Round 1 rating", noFeedback:"Round 1 results and feedback are pending verification.", noComments:"No comments directly addressed this item.",
+    personal:"Your Round 1 rating", noFeedback:"Round 1 ratings and feedback are currently unavailable.",
+    invitedFeedback:"Use your official invitation link to view Round 1 ratings, comment summaries and research team responses.", noComments:"No comments directly addressed this item.",
     merged:"This proposed item combines several Round 1 items. Their ratings and responses are shown separately.",
     newItem:"This item was suggested in Round 1 and is being rated for the first time.", newSuggestion:"Round 1 suggestion: Report the qualifications, training and experience of personnel where pattern identification, individualised formula selection or adjustments rely on TCM expertise.",
     newReply:"The research team adopted this as a conditional reporting item. It applies when the relevant decisions rely on TCM expertise.",
@@ -239,7 +241,7 @@ function feedbackRow(q) {
     row.append(scoreFeedback(prior.all, prior.unable, prior.missing));
     const distribution = prior.all.map((n,i) => (i+1) + ": " + n).join("　");
     row.append(fold(t().details, el("p", distribution), "feedback-detailed"));
-  } else {
+  } else if (session || localFile) {
     row.append(el("p", t().noFeedback, "feedback-gate"));
   }
   if (prior?.summary?.[lang] || prior?.response?.[lang]) {
@@ -284,7 +286,7 @@ function round1Overview() {
       overview.noConsensus + " " + t().noConsensus, overview.exclusion + " " + t().exclusion,
     ].join("　·　"), "stats"));
   }
-  if (!overview) body.append(el("p", t().noFeedback, "q"));
+  if (!overview) body.append(el("p", session || localFile ? t().noFeedback : t().invitedFeedback, "q"));
   return fold(t().cohortFeedback, body, "fold panel");
 }
 function itemCard(item, inDialog = false) {
@@ -487,6 +489,7 @@ function detailFeedback(item) {
     prior.append(el("h3","S011 · " + t().newItem),note(t().expertSummary,t().newSuggestion),note(t().teamReply,t().newReply));
     info.append(prior);
   } else {
+    if (!session && !localFile) info.append(el("p",t().invitedFeedback,"feedback-gate"));
     if (item.sources.length > 1) info.append(el("p",t().merged,"quiet"));
     for (const id of item.sources) info.append(feedbackRow(id));
   }
