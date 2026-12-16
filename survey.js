@@ -8,12 +8,10 @@ const labels = {
       "感谢各位专家在第一轮提供评分、文字意见和新增建议。研究组认真阅读了每位专家提交的意见，并结合第一轮评分，逐条对照 ARRIVE 2.0 清单及其《解释与阐释》、第一轮 ARRIVE-CHM 中药扩展条目，修订候选条文。",
       "第一轮 32 项中，25 项达到暂定纳入阈值，7 项未达共识。第一轮条目经修订形成 26 项候选条目，另有 1 项来自专家的新增建议。对应题页提供第一轮原条目的评分、意见摘要及研究组的处理说明。",
       "第二轮结束后，将按照研究方案预先规定的标准，根据各条目的有效重要性评分分布，判定其达成纳入共识、达成排除共识或未达共识。请根据本轮（第二轮）条文，独立评价这 27 项候选条目纳入扩展清单的重要性。",
-      "点击带 R 编号的卡片进入单题页。通过邀请链接填写时，系统会自动保存进度，可分次完成。",
+      "点击带 R 编号的卡片进入单题页。系统会自动保存进度，可在同一浏览器中分次完成。",
     ],
-    referralLink:"我是转介专家，另填一份问卷", referralHelp:"原受邀专家可直接填写。若您是由其他专家转介的新参与者，请另填一份问卷。",
-    referralNotice:"转介专家问卷。提交后由研究组审核。", referralStart:"开始填写转介问卷",
-    referralStarting:"正在建立您的独立问卷…", referralUnavailable:"暂时无法打开转介问卷，请使用转介入口重试。",
-    referralReceipt:"转介答卷已收到，待审核。回执",
+    anotherResponse:"另填一份答卷", opening:"正在打开问卷…",
+    openAgain:"请重新打开问卷链接后继续填写。",
     pfSummary:"专家信息", pfDone:"已填写", pfTodo:"待填写",
     pfNote:"姓名和邮箱仅用于研究团队识别您的答卷、后续与您联系。",
     pfName:"专家姓名", pfEmail:"联系邮箱", pfTitle:"职称", pfYears:"工作年限（年）", pfOrg:"机构／地区",
@@ -32,7 +30,7 @@ const labels = {
     unable:"无法判断", foot:"ARRIVE-CHM · 第二轮德尔菲函询", comment:"条目意见（可选）", overall:"其他意见（可选）",
     submitHead:"检查与提交", save:"保存草稿", submit:"提交答卷", revise:"提交修订", back:"返回总览",
     submitHelp:"请为 27 项逐一评分。如有漏评，点击「提交答卷」会跳到第一道未评分的题目。",
-    submitInvite:"请打开邀请邮件中的专属链接填写并提交答卷。", submittedFinal:"答卷已提交",
+    submitInvite:"请重新打开问卷链接后填写并提交答卷。", submittedFinal:"答卷已提交",
     prev:"上一题", next:"下一题", done:"返回检查与提交", close:"关闭",
     n:"有效评分", median:"中位数", quartiles:"Q1–Q3", missing:"缺失", groups:"专业组评分分布",
     details:"查看 1–9 分各分值人数", old:"查看首轮原题", expertSummary:"专家意见摘要", teamReply:"研究组如何处理",
@@ -58,12 +56,10 @@ const labels = {
       "Thank you for your Round 1 ratings, written comments and suggestions for new items. The research team carefully read each expert’s feedback and considered it alongside the Round 1 ratings. We revised each candidate item after checking it against the ARRIVE 2.0 checklist, its Explanation and Elaboration document, and the Round 1 ARRIVE-CHM extension items.",
       "Of the 32 Round 1 items, 25 met the threshold for provisional inclusion and seven did not reach consensus. The revisions to the Round 1 items yielded 26 candidates. One additional candidate came from an expert’s suggestion. Where relevant, the item page shows the original Round 1 ratings, a summary of comments and the research team’s response.",
       "After Round 2, we will apply the prespecified consensus criteria in the study protocol to the distribution of valid importance ratings for each item. This will determine whether there is consensus to include it, consensus to exclude it, or no consensus. Please independently rate the importance of including each of the 27 candidate items based on its Round 2 wording.",
-      "Select a card labelled with an R number to open its rating page. When you use your personal invitation link, your progress is saved automatically. You can return to the survey later.",
+      "Select a card labelled with an R number to open its rating page. Your progress is saved automatically. You can return to the survey in the same browser.",
     ],
-    referralLink:"I was referred and need my own questionnaire", referralHelp:"If this invitation was sent to you, continue below. If another expert referred you, open a separate questionnaire for your response.",
-    referralNotice:"Referred expert questionnaire. The study team will review your response after submission.", referralStart:"Start the referred expert questionnaire",
-    referralStarting:"Opening your individual questionnaire…", referralUnavailable:"The referred expert questionnaire is temporarily unavailable. Reopen your referral link to try again.",
-    referralReceipt:"Referral response received and awaiting review. Receipt",
+    anotherResponse:"Start another response", opening:"Opening the questionnaire…",
+    openAgain:"Reopen the questionnaire link to continue.",
     pfSummary:"Expert information", pfDone:"Completed", pfTodo:"Incomplete",
     pfNote:"The research team uses your name and email address only to identify your response and contact you later.",
     pfName:"Name", pfEmail:"Email", pfTitle:"Professional title", pfYears:"Years of experience", pfOrg:"Institution / country or region",
@@ -82,7 +78,7 @@ const labels = {
     unable:"Unable to judge", foot:"ARRIVE-CHM · Delphi round 2", comment:"Comments on this item (optional)", overall:"Additional comments (optional)",
     submitHead:"Review and submit", save:"Save draft", submit:"Submit response", revise:"Submit revised response", back:"Back to overview",
     submitHelp:"Rate all 27 items before submitting. If you missed an item, the button takes you to the first unrated item.",
-    submitInvite:"Open the personal link in your invitation email to complete and submit the questionnaire.", submittedFinal:"Response submitted",
+    submitInvite:"Reopen the survey link to complete and submit your response.", submittedFinal:"Response submitted",
     prev:"Previous item", next:"Next item", done:"Review and submit", close:"Close",
     n:"Valid ratings", median:"Median", quartiles:"Q1–Q3", missing:"Missing", groups:"Rating distributions by expert group",
     details:"View counts for ratings 1–9", old:"View the original Round 1 item", expertSummary:"Summary of expert comments", teamReply:"How the research team responded",
@@ -115,10 +111,6 @@ const ranges = [
 ];
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const referralPage = params.get("referral") === "1";
-let referralAccess = "";
-let referralRequestId = "";
-let startingReferral = false;
 const apiBaseUrl = globalThis.ARRIVE_ROUND2_SITE.apiBaseUrl;
 const serviceAvailable = apiBaseUrl.startsWith("https://");
 const testCollection = globalThis.ARRIVE_ROUND2_SITE.testCollection === true;
@@ -140,7 +132,9 @@ let showEnglish = false;
 let extendedOnly = false;
 let current = "";
 let missingItem = "";
-const sessionKey = referralPage ? "arrive-r2-v13.referral" : "arrive-r2-v13.invite";
+const sessionKey = "arrive-r2-v38.test-response";
+const publicVisitKey = "arrive-r2-v38.public";
+let publicEntry = false;
 const t = () => labels[lang];
 
 function el(tag, value, cls) {
@@ -730,30 +724,12 @@ function overviewPage() {
   if (session?.settings.contact) mast.append(el("p",t().contact+" · "+session.settings.contact,"q"));
   const invitationHint = testCollection && !formalCollection ? t().servicePending : t().invite;
   const banner = localFile ? "" : preview ? t().preview : !serviceAvailable ? t().servicePending :
-    !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection && !token.startsWith("r2f_") ? t().testCollection : "";
-  if (referralPage && (session?.referral || referralAccess)) {
-    mast.append(el("p",t().referralNotice,"notice"));
-    if (!session && referralAccess) {
-      const begin = button(startingReferral ? t().referralStarting : t().referralStart,beginReferral,"btn primary");
-      begin.id = "start-referral";
-      begin.disabled = startingReferral;
-      mast.append(begin);
-      if (message === "referralUnavailable") mast.append(el("p",t().referralUnavailable,"notice"));
-    }
-  } else if (banner) mast.append(el("p",banner,"notice"));
-  if (session?.referralAccess && !referralPage && !preview) {
-    const referral = new URL(location.href);
-    referral.search = "";
-    referral.searchParams.set("referral","1");
-    referral.searchParams.set("lang",lang);
-    referral.hash = new URLSearchParams({refer:session.referralAccess}).toString();
-    const open = anchor(t().referralLink,referral.href,"btn quiet");
-    open.id = "separate-referral";
-    open.target = "_blank";
-    open.rel = "noopener noreferrer";
-    const help = el("div",undefined,"placement-note");
-    help.append(el("p",t().referralHelp),open);
-    mast.append(help);
+    !session ? t()[message] ?? invitationHint : session.closed ? t().locked : testCollection && !/^(r2a_|r2f_|r2r_)/.test(token) ? t().testCollection : "";
+  if (banner) mast.append(el("p",banner,"notice"));
+  if (session?.receipt && publicEntry) {
+    const fresh = button(t().anotherResponse,startAnotherResponse,"btn quiet");
+    fresh.id = "start-another-response";
+    mast.append(fresh);
   }
   const guide = el("div",undefined,"fold-body");
   guide.append(...t().guideParagraphs.map(paragraph => el("p",paragraph)),legend());
@@ -836,8 +812,7 @@ function updateStatus() {
   if ((message === "saved" || !line) && session?.draftAt) line = t().saved + " · " + formattedDate(session.draftAt);
   if (!line && session) line = t().ready;
   if (session?.receipt) {
-    const receipt = (session.referral ? t().referralReceipt : t().receipt)
-      + " " + session.receipt + " · " + formattedDate(session.submittedAt);
+    const receipt = t().receipt + " " + session.receipt + " · " + formattedDate(session.submittedAt);
     line = line && !session.closed ? line + " · " + receipt : receipt;
   }
   $("session-status").textContent = line;
@@ -863,7 +838,7 @@ function onEdit() {
 
 
 async function api(endpoint, body, credential = token) {
-  const headers = { Authorization: "Bearer " + credential };
+  const headers = credential ? { Authorization: "Bearer " + credential } : {};
   const request = { cache: "no-store", headers, signal: AbortSignal.timeout(10000) };
   if (body) {
     headers["Content-Type"] = "application/json";
@@ -876,29 +851,26 @@ async function api(endpoint, body, credential = token) {
   return result;
 }
 
-async function beginReferral() {
-  if (!referralPage || !referralAccess || startingReferral) return;
-  referralRequestId ||= crypto.randomUUID();
-  startingReferral = true;
-  message = "";
-  render();
-  try {
-    const result = await api("referral/start",{lang,requestId:referralRequestId},referralAccess);
-    if (!/^r2r_[A-Za-z0-9_-]{43}$/.test(result.token ?? "")) throw new Error("access");
-    const state = await api("state",undefined,result.token);
-    if (!state.referral || state.version !== content.version) throw new Error("version");
-    token = result.token;
-    session = state;
-    form = session.data;
-    try { sessionStorage.setItem(sessionKey,token); } catch {}
-    history.replaceState(null,"",location.pathname+location.search);
-    referralAccess = "";
-  } catch {
-    message = "referralUnavailable";
-  } finally {
-    startingReferral = false;
-    render(true);
+function browserVisit(key) {
+  for (const scope of ["localStorage","sessionStorage"]) {
+    try {
+      const storage = window[scope];
+      const requestId = storage.getItem(key) || crypto.randomUUID();
+      storage.setItem(key,requestId);
+      return requestId;
+    } catch {}
   }
+  return crypto.randomUUID();
+}
+
+function startAnotherResponse() {
+  for (const scope of ["localStorage","sessionStorage"]) {
+    try { window[scope].removeItem(publicVisitKey); } catch {}
+  }
+  const url = new URL(location.href);
+  url.hash = "";
+  history.replaceState(null,"",url.href);
+  location.reload();
 }
 
 async function persist(final) {
@@ -931,7 +903,7 @@ async function persist(final) {
     }
     success = true;
   } catch (error) {
-    message = ["conflict", "locked", "incomplete", "access", "profileMissing", "profileYears"].includes(error.message) ? error.message : "fail";
+    message = ["conflict", "locked", "incomplete", "access", "profileMissing", "profileYears", "openAgain"].includes(error.message) ? error.message : "fail";
     if (profileMessage()) go("#expert-info");
   } finally {
     busy = false;
@@ -964,23 +936,39 @@ async function start() {
   if (!preview && serviceAvailable) {
     const fragment = new URLSearchParams(location.hash.slice(1));
     const invite = fragment.get("invite");
-    if (referralPage) referralAccess = fragment.get("refer") || "";
-    try {
-      if (invite) sessionStorage.setItem(sessionKey,invite);
-      token = invite ?? sessionStorage.getItem(sessionKey) ?? "";
-    } catch {
-      token = invite ?? "";
+    const shared = fragment.has("open") || fragment.has("refer");
+    const official = /^r2f_/.test(invite ?? "");
+    const test = Boolean(invite && !official) || params.has("test");
+    publicEntry = formalCollection && !test;
+    if (test) {
+      try { token = invite ?? sessionStorage.getItem(sessionKey) ?? ""; }
+      catch { token = invite ?? ""; }
     }
-    if (invite) history.replaceState(null,"",location.pathname+location.search);
-    if (token) {
+    if (publicEntry || token) {
       try {
-        session = await api("state");
-        if (session.version !== content.version || Boolean(session.referral) !== referralPage) throw new Error("version");
-        form = session.data;
-        if (session.referral && referralAccess) {
-          history.replaceState(null,"",location.pathname+location.search);
-          referralAccess = "";
+        if (publicEntry) {
+          message = "opening";
+          render();
+          const requestId = browserVisit(publicVisitKey);
+          const visit = await api("response/start",{lang,requestId},"");
+          if (!/^r2a_[A-Za-z0-9_-]{43}$/.test(visit.token ?? "")) throw new Error("access");
+          token = visit.token;
         }
+        session = await api("state");
+        if (session.version !== content.version) throw new Error("version");
+        form = session.data;
+        if (test) {
+          try { sessionStorage.setItem(sessionKey,token); } catch {}
+        }
+        if (invite || shared) {
+          const url = new URL(location.href);
+          url.searchParams.delete("entry");
+          url.searchParams.delete("referral");
+          if (test) url.searchParams.set("test","1");
+          url.hash = "";
+          history.replaceState(null,"",url.href);
+        }
+        message = "";
       } catch (error) {
         session = null;
         message = error.message === "access" ? "access" : "unavailable";
