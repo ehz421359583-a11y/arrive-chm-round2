@@ -16,8 +16,6 @@ const labels = {
     pfGroup:"主要专家组（选一）", pfSecondary:"次要专长（可多选）", pfFam:"对本主题的熟悉程度（选一）",
     pfBasis:"判断依据对您的影响程度（各选一项；仅用于专家权威系数的描述性分析，不参与条目加权）",
     profileMissing:"请填写专家姓名和有效邮箱。", profileYears:"请将工作年限填写为 0–80 的整数。",
-    officialEmail:"请填写收到本轮邀请的邮箱。", invitationEmailMismatch:"请填写收到这封邀请的邮箱后再提交。",
-    invitationEmailPending:"暂时无法核对邀请邮箱。请联系研究团队。",
     library:"条目总览", where:"第 {i} / {n} 题", answered:"已作答", notRated:"待评分", hasNote:"有意见", itemList:"条目列表",
     essential:"Essential 10　核心十项", recommended:"Recommended Set　推荐条目", outside:"标题候选",
     table1:"表 1　ARRIVE 2.0 分项与中药扩展", tableIntro:"ARRIVE 2.0 原条目供对照。点击带 R 编号的中药扩展卡片进入评分。",
@@ -64,8 +62,6 @@ const labels = {
     pfGroup:"Primary area of expertise (select one)", pfSecondary:"Secondary areas of expertise (select all that apply)", pfFam:"Familiarity with this topic (select one)",
     pfBasis:"How much did each source influence your judgement? Select one option per row. These answers are used only to describe expert authority coefficients. Item ratings are analysed independently of these answers.",
     profileMissing:"Enter your name and a valid email address.", profileYears:"Enter years of experience as a whole number between 0 and 80.",
-    officialEmail:"Enter the email address that received your invitation.", invitationEmailMismatch:"To submit, enter the email address that received this invitation.",
-    invitationEmailPending:"We could not verify the invitation email address. Please contact the study team.",
     library:"Item overview", where:"Item {i} of {n}", answered:"Answered", notRated:"Not rated", hasNote:"Comment added", itemList:"Item list",
     essential:"Essential 10", recommended:"Recommended Set", outside:"Proposed title items",
     table1:"Table 1. ARRIVE 2.0 and the Chinese herbal medicine extensions", tableIntro:"Use the ARRIVE 2.0 items for context. Select a card labelled with an R number to rate that item.",
@@ -545,7 +541,7 @@ function profileFieldIssue() {
   return "";
 }
 function profileMessage() {
-  return ["profileMissing", "profileYears", "invitationEmailMismatch"].includes(message);
+  return message === "profileMissing" || message === "profileYears";
 }
 function profileInput(field, schema, label) {
   const node = el("div",undefined,"field");
@@ -606,7 +602,6 @@ function profilePanel() {
   warning.id = "expert-warning";
   warning.hidden = true;
   box.append(el("p",t().pfNote,"pf-note"),warning);
-  if (token.startsWith("r2f_")) box.append(el("p",t().officialEmail,"quiet"));
   const grid = el("div",undefined,"pf-row");
   for (const [key,label] of [["name","pfName"],["email","pfEmail"],["title","pfTitle"],["years","pfYears"],["org","pfOrg"]]) {
     grid.append(profileInput(key,schema.fields[key],t()[label]));
@@ -766,10 +761,7 @@ function render(navigate = false) {
     else if (target) target.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     if (current || target?.matches("a,button,#export")) target.focus({preventScroll:true});
-    if (hash === "expert-info" && profileMessage()) {
-      const field = message === "invitationEmailMismatch" ? "email" : profileFieldIssue();
-      $("expert-" + field)?.focus({preventScroll:true});
-    }
+    if (hash === "expert-info" && profileMessage()) $("expert-" + profileFieldIssue())?.focus({preventScroll:true});
   }
 }
 function go(hash) {
@@ -878,7 +870,7 @@ async function persist(final) {
     }
     success = true;
   } catch (error) {
-    message = ["conflict", "locked", "incomplete", "access", "profileMissing", "profileYears", "invitationEmailMismatch", "invitationEmailPending"].includes(error.message) ? error.message : "fail";
+    message = ["conflict", "locked", "incomplete", "access", "profileMissing", "profileYears"].includes(error.message) ? error.message : "fail";
     if (profileMessage()) go("#expert-info");
   } finally {
     busy = false;
