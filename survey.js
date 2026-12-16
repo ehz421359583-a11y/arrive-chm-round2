@@ -209,6 +209,21 @@ function formatCounts(histogram) {
   const bands = [0,3,6].map(i => histogram.slice(i,i+3).reduce((sum,value) => sum+value,0));
   return { n, bands, median:percentile(.5), q1:percentile(.25), q3:percentile(.75) };
 }
+function feedbackBands(ratios, countLabels) {
+  const formatter = new Intl.NumberFormat(lang, { maximumFractionDigits:1, style:"percent" });
+  const grid = el("div", undefined, "feedback-grid");
+  ratios.forEach((ratio,i) => {
+    const range = ["1–3","4–6","7–9"][i];
+    const band = el("span", range);
+    const percentage = formatter.format(ratio);
+    band.append(el("b", countLabels ? countLabels[i] + " · " + percentage : percentage));
+    const meter = progress(ratio, 1, "feedback-meter");
+    meter.setAttribute("aria-label", range);
+    band.append(meter);
+    grid.append(band);
+  });
+  return grid;
+}
 function scoreFeedback(histogram, unable, missing) {
   const stats = formatCounts(histogram);
   const body = el("div");
@@ -216,22 +231,13 @@ function scoreFeedback(histogram, unable, missing) {
     body.append(el("p", t().noFeedback, "feedback-counts"));
     return body;
   }
-  const formatter = new Intl.NumberFormat(lang, { maximumFractionDigits:1, style:"percent" });
   const part = label => label == null ? "" : "  ·  " + label;
   const text = t().n + " " + stats.n + "  ·  " + t().median + " " + stats.median
     + "  ·  " + t().quartiles + " " + stats.q1 + "–" + stats.q3
     + part(unable == null ? null : t().unable + " " + unable) + part(missing == null ? null : t().missing + " " + missing);
-  body.append(el("p", text, "feedback-counts"));
-  const grid = el("div", undefined, "feedback-grid");
-  stats.bands.forEach((total,i) => {
-    const band = el("span", ["1–3","4–6","7–9"][i]);
-    band.append(el("b", total + "/" + stats.n + " · " + formatter.format(total/stats.n)));
-    const meter = progress(total, stats.n, "feedback-meter");
-    meter.setAttribute("aria-label", ["1–3","4–6","7–9"][i]);
-    band.append(meter);
-    grid.append(band);
-  });
-  body.append(grid);
+  const ratios = stats.bands.map(total => total / stats.n);
+  const countLabels = stats.bands.map(total => total + "/" + stats.n);
+  body.append(el("p", text, "feedback-counts"), feedbackBands(ratios, countLabels));
   return body;
 }
 function feedbackData() {
@@ -256,7 +262,8 @@ function feedbackRow(q, prior) {
   if (prior?.groups?.length) {
     const body = el("div");
     for (const group of prior.groups) {
-      body.append(el("p", group.label[lang]), scoreFeedback(group.counts));
+      const ratios = group.percentages.map(percentage => percentage / 100);
+      body.append(el("p", group.label[lang]), feedbackBands(ratios));
     }
     row.append(fold(t().groups, body, "feedback-detailed group-feedback", true));
   }
